@@ -42,7 +42,7 @@ export const FACT = {
   hi: {
     gross: 'कुल बिक्री', net_bank_credit: 'बैंक में आया', variance: 'कुल कटौती', utr: 'UTR', utr_number: 'UTR', amount: 'रकम', amount_inr: 'रकम', payer_app: 'पेमेंट ऐप', order_id: 'ऑर्डर',
     outstanding: 'बाकी लोन', payable: 'भरना है', foreclosure_charge: 'क्लोज़र चार्ज', noc_eta_days: 'NOC (दिन)', pickup_ticket: 'टिकट', ticket: 'टिकट', release_eta: 'पैसा कब मिलेगा',
-    edi_saved_inr: 'बचत', order_amount_inr: 'ऑर्डर रकम', projected_net_payout: 'कल का payout', duplicates_found: 'डुप्लिकेट', pickup_within_hours: 'पिकअप (घंटे)', eta_hours: 'समय (घंटे)', current_account: 'बैंक खाता', lender: 'लोन देने वाला', settlement_date: 'तारीख',
+    edi_saved_inr: 'बचत', order_amount_inr: 'ऑर्डर रकम', projected_net_payout: 'कल का पेआउट', duplicates_found: 'डुप्लिकेट', pickup_within_hours: 'पिकअप (घंटे)', eta_hours: 'समय (घंटे)', current_account: 'बैंक खाता', lender: 'लोन देने वाला', settlement_date: 'तारीख',
   },
   en: {
     gross: 'Total sales', net_bank_credit: 'Credited to bank', variance: 'Total deductions', utr: 'UTR', utr_number: 'UTR', amount: 'Amount', amount_inr: 'Amount', payer_app: 'Payment app', order_id: 'Order',
@@ -51,7 +51,7 @@ export const FACT = {
   },
 }
 export const STATUS = {
-  hi: { PENDING: 'Pending', SUCCESS: 'Safal', RELEASED: 'Chhoot gaya', RESOLVED: 'Hal ho gaya', RECONCILED: 'Hisaab mil gaya', PROCESSED: 'Ho gaya', NOT_FOUND_SUSPECTED_FAKE: 'Account mein nahi mila', ESCALATED: 'Team ko bheja', RETURN_INITIATED: 'Pickup tay', FORECLOSURE_QUOTE_READY: 'Quote taiyaar', KYC_UPDATE_LINK_SENT: 'Link bheja', NO_BANK_HOLD: 'Koi hold nahi', ACTION_REQUIRED: 'Aapki manzoori chahiye', ALERT_RAISED: 'Aapki manzoori chahiye', EDI_PAUSED: 'EDI ruka', REFUND_INITIATED: 'Refund shuru', ALL_CLEAR: 'Sab theek', DUPLICATE_FOUND: 'Do baar pay' },
+  hi: { PENDING: 'पेंडिंग', SUCCESS: 'सफल', RELEASED: 'छूट गया', RESOLVED: 'हल हो गया', RECONCILED: 'हिसाब मिल गया', PROCESSED: 'हो गया', NOT_FOUND_SUSPECTED_FAKE: 'नकली लगता है', ESCALATED: 'टीम को भेजा', RETURN_INITIATED: 'पिकअप तय', FORECLOSURE_QUOTE_READY: 'कोट तैयार', KYC_UPDATE_LINK_SENT: 'लिंक भेजा', NO_BANK_HOLD: 'कोई होल्ड नहीं', ACTION_REQUIRED: 'आपकी मंज़ूरी चाहिए', ALERT_RAISED: 'आपकी मंज़ूरी चाहिए', EDI_PAUSED: 'EDI रुकी', REFUND_INITIATED: 'रिफंड शुरू', ALL_CLEAR: 'सब ठीक', DUPLICATE_FOUND: 'दो बार भुगतान' },
   en: { PENDING: 'Pending', SUCCESS: 'Successful', RELEASED: 'Released', RESOLVED: 'Resolved', RECONCILED: 'Explained', PROCESSED: 'Processed', NOT_FOUND_SUSPECTED_FAKE: 'Looks fake', ESCALATED: 'Sent to team', RETURN_INITIATED: 'Pickup scheduled', FORECLOSURE_QUOTE_READY: 'Quote ready', KYC_UPDATE_LINK_SENT: 'Link sent', NO_BANK_HOLD: 'No hold', ACTION_REQUIRED: 'Needs your OK', ALERT_RAISED: 'Needs your OK', EDI_PAUSED: 'EDI paused', REFUND_INITIATED: 'Refund started', ALL_CLEAR: 'All clear', DUPLICATE_FOUND: 'Paid twice' },
 }
 

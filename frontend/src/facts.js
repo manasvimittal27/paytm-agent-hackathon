@@ -24,7 +24,7 @@ const SIMPLE = [
   [/mdr|payment fee|processing|fee/i, 'Payment fees'],
 ]
 const simpleLabel = (l) => { for (const [re, out] of SIMPLE) if (re.test(l)) return out; return l.replace(/\s*(for|on)?\s*order\s*#?\d+/i, '').replace(/\s*\(#?\d+\)/, '').trim() }
-const needsYou = /\?|\b(send|share|upload|confirm|approve|tap|reply|provide|please|bhejiye|bhejo|batao|bataiye|dijiye|kijiye|rakhiye|bhariye|mat|link|callback|कीजिए|भेजिए)\b/i
+const needsYou = /\?|\b(send|share|upload|confirm|approve|tap|reply|provide|please|bhejiye|bhejo|batao|bataiye|dijiye|kijiye|rakhiye|bhariye|mat|link|callback|कीजिए|भेजिए)\b|भेज दूँ|रोक दूँ|दीजिए|कीजिए|भेजिए|लिंक/i
 const isHinglish = (s) => /\b(hai|hain|mein|aur|kiya|kijiye|bhejiye|dijiye|nahi|aapke|aapka|ka|ki|ko)\b/i.test(s)
 const tidy = (s) => s.replace(/\s+/g, ' ').replace(/^[\s,;:—-]+|[\s,;:—.-]+$/g, '').replace(/\s+(hai|है|hain)$/i, '')
 function breakdown(sentence, lang) {
@@ -58,7 +58,7 @@ function breakdown(sentence, lang) {
   return { intro: tidy(intro) || sentence, items, tail: tail ? tidy(tail) + '.' : '' }
 }
 
-export function summarize(run, reply, lang = 'hi') {
+export function summarize(run, reply, lang = 'en') {
   if (!reply) return null
   const disp = run?.steps?.find((s) => s.key === 'dispatch')
   const res = disp?.response || {}
@@ -83,6 +83,8 @@ export function summarize(run, reply, lang = 'hi') {
   // A sentence that lists 3+ "label ₹amount" items (using : ; , and/aur) becomes a short headline + one clean row per item.
   let headline = parts[0] || reply.text
   let rest = parts.slice(1)
+  // A bare shout ("Warning!") is no headline on its own: show what to watch out for.
+  if (headline.length < 20 && rest.length) { headline = `${headline} ${rest[0]}`; rest = rest.slice(1) }
   let factsTitle = '', context = ''
   let usedBreakdown = false
   for (let j = 0; j < parts.length; j++) {
@@ -92,7 +94,7 @@ export function summarize(run, reply, lang = 'hi') {
     facts.length = 0; facts.push(...bd.items)
     const amt = (bd.intro.match(AMT) || [])[0]
     const cut = amt && /differ|deduct|kate|कटे|cut|less/i.test(bd.intro)
-    headline = cut ? (isHinglish(parts[j]) ? `${amt} aapke payout se kate` : lang === 'en' ? `${amt} was cut from your payout` : lang === 'hi' ? `${amt} आपके पेमेंट से कटे` : `${amt} aapke payout se kate`) : bd.intro
+    headline = cut ? (isHinglish(parts[j]) && lang !== 'en' && lang !== 'hi' ? `${amt} aapke payout se kate` : lang === 'en' ? `${amt} was cut from your payout` : lang === 'hi' ? `${amt} आपके पेमेंट से कटे` : `${amt} aapke payout se kate`) : bd.intro
     rest = parts.filter((_, k) => k !== j && !(j > 0 && k === 0))
     if (bd.tail) rest = [bd.tail, ...rest]
     break

@@ -574,7 +574,7 @@ export default function App() {
       play(responseToRun(sc, m, resp, shownText, performance.now() - t0), 320)
     } catch (e) {
       const missing = e.status === 404
-      setChat((c) => [...c, { who: 'ai', text: missing ? 'Ye live endpoint abhi us service par available nahi hai — local demo engine se chala raha hoon.' : `Live service error (${e.message}). Local demo engine se chala raha hoon.`, tone: 'bad' }])
+      setChat((c) => [...c, { who: 'ai', text: missing ? (lang === 'hi' ? 'यह सेवा अभी उपलब्ध नहीं है, इसलिए डेमो से जवाब दे रहा हूँ।' : 'That live service is not available yet, so I am answering from the demo.') : `Live service error (${e.message}). Local demo engine se chala raha hoon.`, tone: 'bad' }])
       setBusy(false)
       if (sc.build) startLocal(sc, { ...ctx, silent: true })
     }
@@ -615,7 +615,7 @@ export default function App() {
     const id = routeText(text)
     const sc = SCENARIOS.find((s) => s.id === id)
     if (!sc || (sc.available && !sc.available(m))) {
-      setChat((c) => [...c, { who: 'me', text }, { who: 'ai', text: 'Maaf kijiye, samajh nahi aaya. Neeche ke quick scenarios try kijiye.' }])
+      setChat((c) => [...c, { who: 'me', text }, { who: 'ai', text: lang === 'hi' ? 'माफ़ कीजिए, समझ नहीं आया। नीचे दिए सवालों में से चुनिए।' : 'Sorry, I did not catch that. Pick one of the questions below.' }])
       return
     }
     start(sc, { utterance: text })
@@ -623,7 +623,7 @@ export default function App() {
   const onUpload = (kind, f) => {
     const sc = SCENARIOS.find((s) => s.id === (kind === 'pod' ? 'cb' : 'fake'))
     if (sc.available && !sc.available(m)) {
-      setChat((c) => [...c, { who: 'ai', text: 'Is merchant ka koi chargeback hold nahi hai, PoD ki zaroorat nahi.' }])
+      setChat((c) => [...c, { who: 'ai', text: lang === 'hi' ? 'आपका कोई चार्जबैक होल्ड नहीं है, सबूत भेजने की ज़रूरत नहीं।' : 'You have no chargeback hold, so no delivery proof is needed.' }])
       return
     }
     start(sc, { file: f.name, fileObj: f, utterance: kind === 'pod' ? `${f.name} (Proof of Delivery)` : `${f.name} (UPI screenshot)` })
