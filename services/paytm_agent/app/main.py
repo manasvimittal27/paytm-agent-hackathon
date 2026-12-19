@@ -30,7 +30,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import routes_ops
+from . import routes_ops, routes_suraksha
 from .config import settings
 from .errors import error_body
 
@@ -50,6 +50,7 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 app.include_router(routes_ops.router)
+app.include_router(routes_suraksha.router)
 
 
 @app.exception_handler(RequestValidationError)

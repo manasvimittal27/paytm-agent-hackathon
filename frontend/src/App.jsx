@@ -693,6 +693,7 @@ export default function App() {
               <i className={`dot-s ${svc.merchant ? 'up' : ''}`} />Live services
             </button>
           </div>
+          <a className="sg-open" href="#suraksha" onClick={() => setTimeout(() => window.location.reload(), 0)} title="Customer wallet: scam shield + auto-savings">🛡️ Suraksha Gullak</a>
           <div className="mode spd" role="group" aria-label="Animation speed">{Object.keys(SPEEDS).map((k) => <button key={k} className={speedKey === k ? 'on' : ''} onClick={() => setSpeedKey(k)}>{k}</button>)}</div>
           <button className="play" onClick={playDemo}>{queue.length ? '■ Stop demo' : '▶ Play guided demo'}</button>
           <button className="reset" onClick={() => { setQueue([]); reset(mkey, true) }}>Reset</button>
