@@ -22,6 +22,7 @@ Intent = Literal[
     "LOAN_CLOSURE_NOC",
     "BANK_KYC_UPDATE",
     "SETTLEMENT_HOLD_BANK",
+    "PAYMENT_MIX_ANALYSE",
 ]
 INTENTS: tuple[str, ...] = Intent.__args__  # type: ignore[attr-defined]
 # What the router may return: one of the 14 intents, or UNCLEAR (off-topic, too vague, or the voice was not
@@ -30,7 +31,7 @@ UNCLEAR = "UNCLEAR"
 RoutedIntent = Literal[
     "SETTLEMENT_RECONCILE", "UTR_VERIFY", "CHARGEBACK_RESOLVE", "REFUND_MANAGE", "FEE_GST_LOAN", "ESCALATE_HUMAN",
     "MANDATE_TROUBLESHOOT", "DUPLICATE_RECONCILE", "GROWTH_ADVISORY", "CASHFLOW_EDI_SWITCH", "SOUNDBOX_RETURN",
-    "LOAN_CLOSURE_NOC", "BANK_KYC_UPDATE", "SETTLEMENT_HOLD_BANK", "UNCLEAR", "INFO_QUERY",
+    "LOAN_CLOSURE_NOC", "BANK_KYC_UPDATE", "SETTLEMENT_HOLD_BANK", "PAYMENT_MIX_ANALYSE", "UNCLEAR", "INFO_QUERY",
 ]
 # INFO_QUERY: a question about the merchant's own books that no action covers ("अगला settlement कब आएगा?",
 # "aaj kitni sale hui"). Answered read-only from facts.merchant_facts(); nothing is sent to Paytm.

@@ -402,6 +402,24 @@ def _refund_manage(data: dict[str, Any], status: str) -> str:
     )
 
 
+def _payment_mix_analyse(data: dict[str, Any], status: str) -> str:
+    if not data.get("available"):
+        return "I could not find enough payment history to work out your fee mix yet."
+    f, t = data["fees"], data["totals"]
+    text = (
+        f"Over the last {data['window']['days']} days, {t['zero_mdr_share_of_value_pct']}% of your "
+        f"takings came in at zero fee (UPI, RuPay and small wallet payments). Your fees come to about "
+        f"{rupees(f['mdr_monthly_inr'])} a month plus {rupees(f['gst_monthly_inr'])} GST, which you can "
+        f"claim back as input credit: an effective rate of {f['effective_mdr_pct']}%."
+    )
+    recs = data.get("recommendations") or []
+    if recs:
+        top = recs[0]
+        text += (f" Best move: {top['title']}, worth about "
+                 f"{rupees(top['merchant_impact_inr'])} in {top['impact_kind']}.")
+    return text
+
+
 RENDERERS = {
     "ESCALATE_HUMAN": _escalate_human,
     "SETTLEMENT_RECONCILE": _settlement_reconcile,
@@ -413,6 +431,7 @@ RENDERERS = {
     "CASHFLOW_EDI_SWITCH": _cashflow_edi_switch,
     "FEE_GST_LOAN": _fee_gst_loan,
     "REFUND_MANAGE": _refund_manage,
+    "PAYMENT_MIX_ANALYSE": _payment_mix_analyse,
 }
 
 

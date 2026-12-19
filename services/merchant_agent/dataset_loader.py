@@ -100,6 +100,10 @@ BUILTIN_UTTERANCES: list[dict[str, Any]] = [
     {"text": "Loan poora settle karna hai, NOC kab milega?", "intent": "LOAN_CLOSURE_NOC", "preset": True},
     {"text": "Mujhe settlement ka bank account aur KYC change karna hai", "intent": "BANK_KYC_UPDATE", "preset": True},
     {"text": "Settlement hold pe hai kya? Bank account inactive dikha raha hai", "intent": "SETTLEMENT_HOLD_BANK", "preset": True},
+    {"text": "Mera fees kitna jaa raha hai? Kam kaise karun?", "intent": "PAYMENT_MIX_ANALYSE", "preset": True},
+    {"text": "Kaunsa payment sasta padta hai, UPI ya card?", "intent": "PAYMENT_MIX_ANALYSE"},
+    {"text": "MDR kyun kata, mujhe kam fees deni hai", "intent": "PAYMENT_MIX_ANALYSE"},
+    {"text": "How can I pay less in fees?", "intent": "PAYMENT_MIX_ANALYSE"},
 ]
 
 # PLAN.md "6-Month Historical Memory", aligned with the team dataset (data/seed) so the offline

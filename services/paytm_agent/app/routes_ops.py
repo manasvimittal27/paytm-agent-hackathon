@@ -146,3 +146,39 @@ def resolve_ticket(ticket_id: str, body: ResolveBody):
     ticket["resolution_note"] = body.note
     ticket["resolved_at"] = clock.iso()
     return ticket
+
+
+# --- portfolio view (segmentation and capture playbook) ------------------------------
+
+@router.get("/portfolio/segments")
+def portfolio_segments():
+    """Segment table, quadrant counts and the per-segment capture playbook."""
+    from . import portfolio
+    if not portfolio.available():
+        return error_response("NOT_FOUND", "merchant_portfolio.csv is not available", status=404)
+    return portfolio.segments()
+
+
+@router.get("/portfolio/merchants")
+def portfolio_merchants(
+    segment: str | None = None,
+    tier: int | None = Query(default=None, ge=1, le=4),
+    risk: str | None = Query(default=None, pattern="^(high|low)$"),
+    quadrant: str | None = None,
+    sort: str = "switch_risk",
+    limit: int = Query(default=50, ge=1, le=300),
+):
+    """Merchants with their revenue potential, switch risk and reasons, filterable."""
+    from . import portfolio
+    if not portfolio.available():
+        return error_response("NOT_FOUND", "merchant_portfolio.csv is not available", status=404)
+    return portfolio.merchants(segment, tier, risk, quadrant, sort, limit)
+
+
+@router.get("/payment-mix/{mid}")
+def payment_mix_view(mid: str):
+    """The merchant's payment-mix analysis, for the app's Payments tab (read-only)."""
+    from . import payment_mix
+    if not payment_mix.available(mid):
+        return error_response("UNKNOWN_MID", f"No payment history for {mid!r}", status=404)
+    return payment_mix.analyse(mid, loan=payment_mix.load_loan_book())

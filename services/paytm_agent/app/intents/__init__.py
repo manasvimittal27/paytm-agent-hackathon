@@ -21,6 +21,7 @@ from . import (
     escalate,
     fees,
     mandate,
+    payment_mix,
     refund,
     settlement,
     utr,
@@ -38,4 +39,6 @@ MODULES = {
     # contract v1 intents that Person 1 and Person 3 still emit
     "FEE_GST_LOAN": fees,
     "REFUND_MANAGE": refund,
+    # payment-mix analyser (read-only advice on fees and instruments)
+    "PAYMENT_MIX_ANALYSE": payment_mix,
 }

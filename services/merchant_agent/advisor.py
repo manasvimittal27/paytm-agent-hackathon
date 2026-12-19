@@ -84,6 +84,11 @@ OPTIONS: dict[str, list[dict[str, Any]]] = {
         _opt("B", "MDR_OPTIMISATION_NUDGE", "Suggest nudging customers to 0% bank-UPI", 1.0, 0.9, 0.7),
         _opt("C", "ESCALATE_HUMAN", "Ask an L2 agent to explain", 0.9, 0.4, 0.4),
     ],
+    "PAYMENT_MIX_ANALYSE": [
+        _opt("A", "MIX_ANALYSIS_AND_NUDGES", "Show the fee mix and the top money-saving / sales moves", 1.0, 1.0, 0.9),
+        _opt("B", "EXPLAIN_LAST_SETTLEMENT_FEES", "Explain only the last settlement's fees", 1.0, 1.0, 0.6),
+        _opt("C", "ESCALATE_HUMAN", "Ask an L2 agent to review pricing", 0.9, 0.4, 0.4),
+    ],
     "SOUNDBOX_RETURN": [
         _opt("A", "SCHEDULE_PICKUP_STOP_RENTAL", "Schedule doorstep pickup and stop rental billing", 1.0, 0.8, 0.95),
         _opt("B", "RETENTION_RENTAL_WAIVER", "Offer a rental waiver to keep the device", 0.9, 0.6, 0.5),
@@ -406,6 +411,9 @@ _DIAGNOSE = {
                                   "Refund usi UPI app mein jaata hai jisse customer ne pay kiya tha."),
     "FEE_GST_LOAN": _diag_simple("FEES_AND_EDI", "INFO", "MDR, GST on MDR (ITC eligible) and the daily EDI",
                                  "Har mahine ka GST ITC GSTR-3B mein claim karna na bhoolein."),
+    "PAYMENT_MIX_ANALYSE": _diag_simple("PAYMENT_MIX", "INFO",
+                                        "Fees depend on how customers pay: UPI and RuPay are free, cards cost ~2%",
+                                        "Badi bill par EMI dikhaiye, chhoti bill UPI se lijiye."),
     "SOUNDBOX_RETURN": _diag_soundbox_return,
     "LOAN_CLOSURE_NOC": _diag_noc,
     "BANK_KYC_UPDATE": _diag_simple("ACCOUNT_CHANGE", "SERVICE_REQUEST",

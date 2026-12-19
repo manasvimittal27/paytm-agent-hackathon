@@ -223,6 +223,38 @@ def _amt(v: Any) -> str:
     return f"{_inr(v)} " if _num(v) is not None else ""
 
 
+_MIX_TIPS_HI = {
+    "EMI_ON_BIG_TICKETS": "₹5,000 se badi bill par card EMI dikhaiye",
+    "RECOVER_FAILED_PAYMENTS": "fail hue payments retry link se wapas laiye",
+    "WALLET_ABOVE_2K_TO_UPI": "₹2,000 se upar wallet waalon ko UPI se lijiye",
+    "SMALL_CARD_BILLS_TO_UPI": "₹500 se chhoti card bill UPI se lijiye",
+}
+
+
+def _payment_mix_reply(data: dict[str, Any]) -> str:
+    """PAYMENT_MIX_ANALYSE: every figure is read from Paytm's answer; nothing is computed here."""
+    fees, totals = data.get("fees") or {}, data.get("totals") or {}
+    if not data.get("available", bool(fees)) or not fees:
+        return ("I could not get your fee analysis from Paytm right now. Please ask again in a little while."
+                if lang() == "en" else "Abhi Paytm se fee analysis nahi mil paya, thodi der mein dobara poochiye.")
+    recs = data.get("recommendations") or []
+    top = recs[0] if recs else None
+    if lang() == "en":
+        text = (f"{totals.get('zero_mdr_share_of_value_pct')}% of your takings come in at zero fee. Fees are about "
+                f"{_inr(fees.get('mdr_monthly_inr'))} a month plus {_inr(fees.get('gst_monthly_inr'))} GST (claimable), "
+                f"an effective {fees.get('effective_mdr_pct')}%.")
+        if top:
+            text += f" Best move: {top['title']}, about {_inr(top['merchant_impact_inr'])} in {top['impact_kind']}."
+        return text
+    text = (f"Aapki {totals.get('zero_mdr_share_of_value_pct')}% sale bina fee ke aati hai. Fees lagbhag "
+            f"{_inr(fees.get('mdr_monthly_inr'))} mahina + {_inr(fees.get('gst_monthly_inr'))} GST (ITC milega), "
+            f"yaani {fees.get('effective_mdr_pct')}%.")
+    if top:
+        tip = _MIX_TIPS_HI.get(top.get("id"), top.get("title", ""))
+        text += f" Sabse accha: {tip}, lagbhag {_inr(top['merchant_impact_inr'])} mahina ka fayda."
+    return text
+
+
 def _utr(data: dict[str, Any]) -> str:
     return str(data.get("utr_number") or data.get("utr") or "")
 
@@ -390,6 +422,8 @@ def template_reply(intent: str, resp: dict[str, Any], gst_entry: Optional[dict[s
             return "Is baar EDI pause ki eligibility nahi hai. Supplier se 2 din ki mohlat maangna behtar rahega."
         return ("Is baar EDI pause nahi ho sakta, KFS ki sharten poori nahi hain. Supplier se 2 din ki mohlat maangna "
                 "behtar rahega.")
+    if intent == "PAYMENT_MIX_ANALYSE":
+        return _payment_mix_reply(data)
     if intent == "SOUNDBOX_RETURN" and status != "ESCALATED":
         return (f"Soundbox ki pickup {data.get('pickup_within_hours', 48)} ghante mein hogi, ticket "
                 f"{data.get('pickup_ticket')}. {_inr(data.get('rental_per_month'))} ka rental agle cycle se band ho jayega.")
