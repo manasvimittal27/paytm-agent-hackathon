@@ -717,6 +717,11 @@ def mock_paytm(envelope: dict[str, Any]) -> dict[str, Any]:
                 "Cashflow gap checked", "KFS: EDI holiday not available now", "No pause executed", "No ledger change"],
                 resolved=False)
 
+    if intent == "PAYMENT_MIX_ANALYSE":  # numbers come only from Paytm's ledger: offline, say so and claim nothing
+        return _answer(base, "UNAVAILABLE", {"available": False}, [
+            "Payment-mix analysis needs Paytm's live ledger", consent, "Nothing estimated offline", "No ledger change"],
+            resolved=False)
+
     if intent == "SOUNDBOX_RETURN":
         plan = h.get("soundbox_plan") or {}
         rent = plan.get("rental_per_month") or d.deduction_amount("SOUNDBOX", "RENTAL")

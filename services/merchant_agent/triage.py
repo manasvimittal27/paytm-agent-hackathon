@@ -71,6 +71,7 @@ BASE: dict[str, tuple[str, str]] = {
     "MANDATE_TROUBLESHOOT": (MEDIUM, "Loan EDI bounced"),
     "CASHFLOW_EDI_SWITCH": (MEDIUM, "Cash crunch, EDI change"),
     "SOUNDBOX_RETURN": (MEDIUM, "Device rent still being charged"),
+    "PAYMENT_MIX_ANALYSE": (LOW, "Advice on the merchant's own fees, no money moves"),
     "BANK_KYC_UPDATE": (MEDIUM, "Settlement bank or KYC change"),
     # SEVERE: business blocked, or a person was asked for
     "SETTLEMENT_HOLD_BANK": (SEVERE, "Settlements are on hold"),

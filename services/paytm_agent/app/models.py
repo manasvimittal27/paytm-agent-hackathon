@@ -28,6 +28,7 @@ INTENTS = (
     "ESCALATE_HUMAN",
     "FEE_GST_LOAN",
     "REFUND_MANAGE",
+    "PAYMENT_MIX_ANALYSE",
 )
 
 # The same scenario goes by two names across the team: Person 1's sarvam_service calls
@@ -37,6 +38,7 @@ INTENTS = (
 INTENT_ALIASES = {
     "DUPLICATE_RECONCILE": "DUPLICATE_PAYMENT_RECONCILE",
     "GROWTH_ADVISORY": "WORKING_CAPITAL_ADVISORY",
+    "PAYMENT_MIX": "PAYMENT_MIX_ANALYSE",
 }
 
 

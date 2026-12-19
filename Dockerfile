@@ -28,6 +28,10 @@ COPY services/merchant_agent/requirements.txt services/merchant_agent/
 RUN pip install -r requirements.txt
 # Repo layout is kept, so merchant_agent finds /app/data/seed and Person 1's sample PNGs by itself.
 COPY data/seed/ data/seed/
+# Paytm-side files read by the payment-mix analyser and the portfolio view (only these: the rest of data/paytm
+# is not needed at runtime).
+COPY data/paytm/mdr_rate_card.json data/paytm/acquiring_ledger.csv data/paytm/merchant_portfolio.csv data/paytm/
+COPY data/paytm/lending/loan_book.json data/paytm/lending/
 COPY services/ services/
 COPY deploy/gateway.py deploy/
 COPY run.py ./

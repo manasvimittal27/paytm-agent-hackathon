@@ -138,6 +138,17 @@ KEYWORD_RULES: list[tuple[str, list[str]]] = [
         [r"\brefund", r"\bwapas\b", r"\bwaapas\b", r"\breturn", r"रिफंड", r"वापस"],
     ),
     (
+        "PAYMENT_MIX_ANALYSE",
+        [
+            # how much the fees add up to over time, which payment type is cheaper, how to pay less
+            r"fees?.{0,30}(?:kitna\s*(?:jaa|ja)|kitni\s*(?:jaa|ja)|har\s*mahine|monthly|per\s*month|kam\s*(?:kar|ho|kaise)|bacha)",
+            r"(?:kaunsa|konsa|kaun\s*sa|which).{0,25}(?:payment|tarika|mode).{0,20}(?:sasta|cheap|kam\s*fee|best)",
+            r"\bsasta\b.{0,20}payment|payment.{0,20}\bsasta\b", r"payment\s*mix", r"\bmdr\b.{0,20}(?:kyun|kyon|why)",
+            r"(?:pay|paying)\s*less\s*(?:in\s*)?fees?", r"(?:reduce|lower|save\s*on|cut)\s*(?:my\s*)?(?:fees?|mdr)",
+            r"effective\s*(?:mdr|rate)", r"फीस.{0,20}(?:कितनी|कम)", r"सस्ता",
+        ],
+    ),
+    (
         "FEE_GST_LOAN",
         [
             r"\bgst\b", r"\bitc\b", r"input\s*tax", r"\bmdr\b", r"\bfees?\b", r"\bcommission\b",
@@ -166,6 +177,8 @@ Classify the message into EXACTLY ONE intent:
 - REFUND_MANAGE: customer refund status or a refund deducted from settlement
 - FEE_GST_LOAN: why / how much MDR (payment) fees or GST / input tax credit (ITC) were charged, or the loan's
   interest rate / terms
+- PAYMENT_MIX_ANALYSE: how much the payment fees (MDR) add up to every month, which payment type is cheapest,
+  why MDR is charged at all, or how to pay less in fees (cards vs UPI vs wallet, EMI advice)
 - MANDATE_TROUBLESHOOT: loan EDI / eNACH / auto-debit mandate failed or bounced, missed EDI
 - DUPLICATE_RECONCILE: a customer paid twice for the same order, double payment
 - GROWTH_ADVISORY: business growth advice, sales trends, past months' data, stocking up, working capital
