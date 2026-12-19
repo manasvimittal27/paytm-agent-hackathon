@@ -1870,5 +1870,5 @@ button,label,.az-eyebrow{text-transform:none!important}
 }
 
 /* link from the Buddy header to the Suraksha Gullak screen */
-.sg-open{color:#fff;text-decoration:none;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 12px}
+.sg-open{white-space:nowrap;color:#fff;text-decoration:none;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 12px}
 .sg-open:hover{background:rgba(255,255,255,.22)}
